@@ -458,7 +458,10 @@
       .nav-links { display: none; }
       .hero { grid-template-columns: 1fr; padding: 64px 24px; gap: 40px; }
       .hero-visual { display: none; }
-      .trustbar { padding: 16px 24px; gap: 20px; }
+      .trustbar { padding: 16px 24px; flex-wrap: wrap; gap: 10px; overflow-x: visible; }
+      .trustbar-label { width: 100%; }
+      .trustbar-divider { display: none; }
+      .trustbar-items { flex-wrap: wrap; gap: 8px 20px; }
       .valueprop { padding: 64px 24px; }
       .vp-grid { grid-template-columns: 1fr; }
       .how { padding: 64px 24px; }
@@ -478,6 +481,10 @@
       .cta-input, .cta-btn { width: 100%; }
       .site-footer { grid-template-columns: 1fr; padding: 48px 24px 0; gap: 36px; }
       .f-bottom { padding: 16px 24px; flex-direction: column; gap: 6px; }
+    }
+    @media (max-width: 480px) {
+      .nav-brand { font-size: 19px; }
+      .nav-cta { font-size: 12px; padding: 10px 16px; white-space: nowrap; }
     }
   </style>
 </head>
@@ -687,7 +694,7 @@
       <div class="section-tag">Para el médico que refiere</div>
       <h2 class="how-h2">Cómo referir a un paciente.</h2>
       <p class="section-sub" style="max-width:560px;">Tres pasos. Sin formularios complicados. El proceso está diseñado para ser mínimamente invasivo en tu flujo de trabajo.</p>
-      <div class="referral-steps how-steps" style="grid-template-columns: repeat(3,1fr); max-width:720px;">
+      <div class="referral-steps how-steps">
         <div class="step">
           <div class="step-num">1</div>
           <h4>Entrega la tarjeta de referido</h4>
