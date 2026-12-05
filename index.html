@@ -63,7 +63,7 @@
     /* VIDEO: al bajar, un video de fondo a todo lo ancho (sin controles, sin sonido). El fondo del video es el mismo verde de la página. */
     main { min-height: 100svh; }
     .film { padding: 24px 0 8px; text-align: center; }
-    .screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--green) url(media/entender-decidir-crear-habitos.jpg) center / cover no-repeat; }
+    .screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--green) url(media/entender-decidir-crear-habitos-1440.jpg) center / cover no-repeat; }
     .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .playbtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 2; display: none; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 40px; background: var(--amber); color: var(--white); font: 700 16px var(--sans); cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
     .playbtn:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
@@ -96,8 +96,9 @@
 </main>
 <section class="film" aria-label="Entender, decidir, crear hábitos">
   <div class="screen" id="screen">
-    <video muted playsinline loop preload="none" poster="media/entender-decidir-crear-habitos.jpg" aria-hidden="true" tabindex="-1">
-      <source src="media/entender-decidir-crear-habitos.mp4" type="video/mp4">
+    <video muted playsinline loop preload="none" poster="media/entender-decidir-crear-habitos-1440.jpg" aria-hidden="true" tabindex="-1">
+      <source src="media/entender-decidir-crear-habitos-1080.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="media/entender-decidir-crear-habitos-1440.mp4" type="video/mp4">
     </video>
     <button class="playbtn" type="button" id="playbtn"><span aria-hidden="true">▶</span> Ver video</button>
   </div>
