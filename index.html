@@ -128,10 +128,24 @@
 })();
 </script>
 <elevenlabs-convai
+  id="marisol"
   agent-id="agent_1301m8w29h8df8dafeeqajrhajrc"
   dynamic-variables='{"canal":"web","saludo":"Buenas"}'
   override-text-only="true"
   override-first-message="Buenas. Gracias por comunicarse con Nutrición.Health. ¿En qué podemos asistirle hoy?"></elevenlabs-convai>
+<script>
+  // Saludo según la hora de Puerto Rico (las mismas horas que la línea telefónica).
+  // Si algo falla, queda el saludo fijo "Buenas." de arriba.
+  (function () {
+    try {
+      var hora = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Puerto_Rico", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+      var saludo = hora >= 5 && hora < 12 ? "Buenos días" : hora >= 12 && hora < 19 ? "Buenas tardes" : "Buenas noches";
+      var w = document.getElementById("marisol");
+      w.setAttribute("dynamic-variables", JSON.stringify({ canal: "web", saludo: saludo }));
+      w.setAttribute("override-first-message", saludo + ". Gracias por comunicarse con Nutrición.Health. ¿En qué podemos asistirle hoy?");
+    } catch (e) {}
+  })();
+</script>
 <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 </body>
 </html>
