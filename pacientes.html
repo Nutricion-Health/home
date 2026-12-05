@@ -57,6 +57,14 @@
     .price { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--cream-dark); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     .price b { font-family: var(--serif); font-size: 34px; font-weight: 400; color: var(--green); }
     .price span { font-size: 15px; color: var(--ink-60); }
+    .classes { margin-top: 18px; border: 1px solid var(--cream-dark); border-radius: 12px; background: var(--cream); }
+    .classes summary { padding: 14px 48px 14px 16px; font-size: 16px; color: var(--green); }
+    .classes summary::after { right: 16px; }
+    .classes ol { list-style: none; padding: 0 16px 16px; display: grid; gap: 12px; counter-reset: c; }
+    .classes li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; counter-increment: c; font-size: 15px; line-height: 1.45; }
+    .classes li::before { content: counter(c); width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: var(--white); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .classes li b { display: block; font-weight: 600; color: var(--ink); }
+    .classes li span { color: var(--ink-60); }
 
     /* GIOVANNA */
     .who { padding: 56px 0; background: var(--white); }
@@ -183,8 +191,25 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
             <div><strong>Tu médico recibe un resumen</strong><span>Al completar cada ciclo del programa</span></div>
           </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M3 4v5a2 2 0 0 0 2 2v9M5 4v16M21 4c-1.7 1.2-2.5 3-2.5 5.5V13H21M21 4v16"/></svg>
+            <div><strong>Tu plan de alimentación personalizado</strong><span>Hecho por Giovanna para ti</span></div>
+          </li>
         </ul>
-        <div class="price"><b>$57</b><span>por las 8 clases · precio regular $87</span></div>
+        <details class="classes">
+          <summary>Ver las 8 clases del Ciclo 1</summary>
+          <ol>
+            <li><div><b>Tu porqué, tu primer paso</b><span>Qué es la diabetes y por qué todavía estás a tiempo</span></div></li>
+            <li><div><b>Lo que pasa por dentro</b><span>Cómo tu cuerpo convierte la comida en energía</span></div></li>
+            <li><div><b>Más allá del plato</b><span>Cómo el estrés, el sueño y los catarros mueven tu azúcar</span></div></li>
+            <li><div><b>Carbohidratos sin miedo</b><span>Cuáles, cuántos y cómo, sin renunciar a tu comida</span></div></li>
+            <li><div><b>GLP-1 sin misterio</b><span>Qué hacen estos medicamentos y cómo comer mientras los usas</span></div></li>
+            <li><div><b>Arma tu plato</b><span>Comidas balanceadas con lo que ya cocinas en casa</span></div></li>
+            <li><div><b>Detective del supermercado</b><span>Lee la etiqueta y descubre lo que no dice en grande</span></div></li>
+            <li><div><b>Cuando el azúcar sube o baja</b><span>Cómo reconocerlo a tiempo y qué hacer</span></div></li>
+          </ol>
+        </details>
+        <div class="price"><b>$57</b><span>por las 8 clases y tu plan · precio regular $87</span></div>
       </aside>
     </div>
   </section>
