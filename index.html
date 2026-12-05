@@ -64,7 +64,9 @@
     .film { padding: 24px 0 8px; text-align: center; }
     .screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--green) url(media/entender-decidir-crear-habitos.jpg) center / cover no-repeat; }
     .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .screen.still video { display: none; }
+    .playbtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 2; display: none; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 40px; background: var(--amber); color: var(--white); font: 700 16px var(--sans); cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+    .playbtn:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+    .screen.still .playbtn { display: inline-flex; }
     .film p { margin: 8px auto 0; max-width: 560px; padding: 0 24px; color: rgba(255,255,255,.78); text-wrap: balance; }
     @media (max-width: 700px) { .screen { aspect-ratio: 1.1; } }
   </style>
@@ -96,6 +98,7 @@
     <video muted playsinline loop preload="none" poster="media/entender-decidir-crear-habitos.jpg" aria-hidden="true" tabindex="-1">
       <source src="media/entender-decidir-crear-habitos.mp4" type="video/mp4">
     </video>
+    <button class="playbtn" type="button" id="playbtn"><span aria-hidden="true">▶</span> Ver video</button>
   </div>
   <p class="reveal">En las clases aprendes a entender tus números, decidir qué cambiar y crear hábitos que se quedan.</p>
 </section>
@@ -111,15 +114,15 @@
     els.forEach(function (el) { ro.observe(el); });
   } else { els.forEach(function (el) { el.classList.add('in'); }); }
 
-  var screen = document.getElementById('screen'), v = screen.querySelector('video');
+  var screen = document.getElementById('screen'), v = screen.querySelector('video'), btn = document.getElementById('playbtn');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  // Si el video no puede empezar solo (o la persona pidió menos movimiento), se ve la imagen con un botón "Ver video".
   function still() { screen.classList.add('still'); }
+  function start() { var p = v.play(); if (p && p.catch) p.catch(still); }
+  btn.addEventListener('click', function () { screen.classList.remove('still'); v.controls = false; start(); });
   if (calm || !('IntersectionObserver' in window)) { still(); return; }
   new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(still); }
-      else v.pause();
-    });
+    es.forEach(function (e) { if (e.isIntersecting) start(); else v.pause(); });
   }, { threshold: .35 }).observe(screen);
 })();
 </script>
