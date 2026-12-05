@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para médicos — Nutrición.Health</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* VOICE: directo y profesional; el médico decide en 30 segundos.
+       IDEA: una hoja de referido: qué es, cómo se refiere, qué recibe, quién lo da.
+       PICTURE: los tres pasos del referido, grandes, justo debajo del titular.
+       COLOUR and TYPE: la marca existente; Playfair + DM Sans.
+       LAYOUT: titular, pasos, por qué, credenciales, contacto. */
+    :root {
+      --green: #2B4038; --green-light: #D4E4DD; --green-pale: #EBF3EF;
+      --cream: #F7F3ED; --cream-dark: #EDE8DF; --amber: #C4832B; --amber-light: #F5E8D6;
+      --ink: #1E1C19; --ink-60: #5F5B55; --white: #FFFFFF;
+      --sans: 'DM Sans', system-ui, sans-serif; --serif: 'Playfair Display', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    body { font-family: var(--sans); background: var(--cream); color: var(--ink); font-size: 17px; line-height: 1.6; overflow-x: clip; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+    .nav { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--cream-dark); }
+    .nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-family: var(--serif); font-size: 21px; color: var(--green); text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--amber); }
+    .nav-link { font-size: 15px; color: var(--ink-60); text-decoration: none; white-space: nowrap; }
+
+    .hero { background: var(--green); color: var(--white); padding: 56px 0; }
+    .tag { font-size: 14px; font-weight: 600; color: var(--amber); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.1; margin-top: 10px; max-width: 760px; text-wrap: balance; }
+    .lead { margin-top: 18px; color: rgba(255,255,255,.8); max-width: 640px; }
+
+    .steps { padding: 56px 0; background: var(--white); }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; color: var(--green); }
+    .step-list { list-style: none; margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; }
+    .step-list li { display: grid; gap: 8px; align-content: start; }
+    .num { width: 48px; height: 48px; border-radius: 50%; background: var(--green); color: var(--white); font-family: var(--serif); font-size: 20px; display: flex; align-items: center; justify-content: center; }
+    .step-list strong { font-size: 18px; }
+    .step-list span { color: var(--ink-60); font-size: 16px; }
+    .privacy { margin-top: 28px; background: var(--green-pale); border: 1px solid var(--green-light); border-radius: 12px; padding: 16px 20px; font-size: 16px; }
+
+    .why { padding: 56px 0; }
+    .stats { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+    .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4vw, 44px); color: var(--amber); line-height: 1.1; white-space: nowrap; }
+    .stat span { color: var(--ink-60); font-size: 15px; }
+    .bullets { margin-top: 32px; padding-left: 20px; display: grid; gap: 8px; }
+    .bullets li::marker { color: var(--amber); }
+    .mnt { margin-top: 28px; background: var(--amber-light); border-left: 3px solid var(--amber); border-radius: 10px; padding: 16px 20px; font-size: 16px; }
+
+    .cred { padding: 48px 0; background: var(--white); }
+    .cred .wrap { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 24px; align-items: center; }
+    .avatar { width: 88px; height: 88px; border-radius: 50%; background: var(--green); color: var(--white); font-family: var(--serif); font-size: 28px; display: flex; align-items: center; justify-content: center; }
+    .cred h2 { font-size: 24px; }
+    .cred p { color: var(--ink-60); margin-top: 6px; font-size: 16px; }
+
+    .contact { padding: 56px 0 64px; text-align: center; }
+    .contact p { color: var(--ink-60); margin: 12px auto 28px; max-width: 520px; }
+    .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 40px; font-weight: 700; text-decoration: none; }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-line { border: 1.5px solid var(--green); color: var(--green); }
+    .contact small { display: block; margin-top: 16px; font-size: 15px; color: var(--ink-60); }
+
+    footer { background: var(--ink); color: rgba(255,255,255,.45); padding: 32px 0 96px; font-size: 13px; }
+    footer a { color: rgba(255,255,255,.75); }
+
+    @media (max-width: 760px) {
+      .step-list, .stats { grid-template-columns: minmax(0,1fr); gap: 22px; }
+      .step-list li { grid-template-columns: 48px minmax(0,1fr); column-gap: 16px; }
+      .step-list li .num { grid-row: span 2; }
+      .cred .wrap { grid-template-columns: 64px minmax(0,1fr); align-items: start; }
+      .avatar { width: 64px; height: 64px; font-size: 22px; }
+      .btn { width: 100%; }
+    }
+
+    /* MOVIMIENTO: entrada suave al cargar y al bajar. Sin JS o con "reducir movimiento", todo se ve quieto. */
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0s); }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .rise { animation: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="/" class="brand">Nutrición<span>.</span>Health</a>
+    <a href="/pacientes" class="nav-link">Para pacientes</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="tag rise">Para médicos y oficinas médicas</p>
+      <h1 class="rise" style="--d:.08s">Educación en diabetes, en español, para los pacientes que más la necesitan.</h1>
+      <p class="lead rise" style="--d:.18s">Un programa de educación y apoyo para el automanejo de la diabetes (DSMES): 8 clases en grupo pequeño por Zoom, con una nutricionista-dietista registrada. Complementa tu plan de tratamiento; no lo reemplaza.</p>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="wrap">
+      <h2 class="reveal">Referir toma un minuto.</h2>
+      <ol class="step-list">
+        <li class="reveal" style="--d:0.0s"><span class="num">1</span><strong>Entrega la tarjeta de referido</strong><span>O dile a tu paciente que nos llame al 939-210-0022.</span></li>
+        <li class="reveal" style="--d:0.1s"><span class="num">2</span><strong>Nosotros nos encargamos</strong><span>Contacto inicial, verificación de elegibilidad y ayuda para conectarse a Zoom.</span></li>
+        <li class="reveal" style="--d:0.2s"><span class="num">3</span><strong>Recibes un resumen</strong><span>Al completar cada ciclo, el progreso educativo de tu paciente.</span></li>
+      </ol>
+      <p class="privacy reveal">No tienes que compartir información de tu paciente: el paciente hace el primer contacto.</p>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2 class="reveal">Lo que el consultorio no puede dar en 15 minutos.</h2>
+      <div class="stats">
+        <div class="stat reveal" style="--d:0.0s"><b>13–16 min</b><span>dura en promedio una consulta de atención primaria</span></div>
+        <div class="stat reveal" style="--d:0.1s"><b>8 horas</b><span>de educación estructurada por ciclo, en grupos de máximo 10</span></div>
+        <div class="stat reveal" style="--d:0.2s"><b>−1.0%</b><span>reducción promedio de HbA1c asociada a la educación DSME estructurada</span></div>
+      </div>
+      <ul class="bullets reveal">
+        <li>Creado en español para la realidad cultural hispana, no traducido.</li>
+        <li>Basado en los estándares nacionales de educación en diabetes.</li>
+        <li>Menos del 5% de los pacientes Medicare accede a la educación DSME disponible.</li>
+      </ul>
+      <p class="mnt reveal"><strong>También disponible:</strong> consultas individuales de Terapia Médica Nutricional (MNT), cubiertas por Medicare a $0 en casos elegibles.</p>
+    </div>
+  </section>
+
+  <section class="cred" aria-label="Facilitadora">
+    <div class="wrap reveal">
+      <div class="avatar" aria-hidden="true">GG</div>
+      <div>
+        <h2>Giovanna Gierbolini Rodríguez, RDN</h2>
+        <p>Nutricionista-Dietista Registrada · Credencialada por la Academy of Nutrition and Dietetics · Credencial Medicare activa · Especialista en diabetes y MNT</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap reveal">
+      <h2>¿Quieres tarjetas de referido para tu oficina?</h2>
+      <p>Escríbenos o llámanos. Te atendemos con prioridad.</p>
+      <div class="btns">
+        <a href="mailto:medicos@nutricion.health" class="btn btn-green">Escribir a medicos@nutricion.health</a>
+        <a href="tel:+19392100022" class="btn btn-line">Llamar al 939-210-0022</a>
+      </div>
+      <small>medicos@nutricion.health · 939-210-0022</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Nutrición.Health · <a href="/pacientes">Página para pacientes</a></div>
+</footer>
+
+<elevenlabs-convai
+  agent-id="agent_1301m8w29h8df8dafeeqajrhajrc"
+  dynamic-variables='{"canal":"web"}'
+  override-first-message="Buenas. Gracias por comunicarse con Nutrición punto Health, ¿en qué podemos asistirle hoy?"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script>
+{
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach((el) => revealObserver.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add('in'));
+  }
+}
+</script>
+</body>
+</html>
